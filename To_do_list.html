@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #ffc2d1;
+        }
+        .container{
+            background-color: white;
+            border: 3px solid;
+            height: 400px;
+            width: 300px;
+            margin-left: 450px;
+            border-radius: 5px;
+            border-color: #fb6f92;
+            overflow: scroll;
+            /* display: inline-block; */
+            box-shadow: 5px 5px #f72585;
+            margin-top: 100px;
+            text-decoration-color: white;
+            
+        }
+        #input,#add{
+            margin-top: 20px;
+            border-radius: 5px;
+            margin-left: 15px;
+            border-color: #f72585; 
+        }
+        #data{
+            margin-left: 15px;
+            font-size: larger;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+    <h1>----To Do List----</h1>
+    <input type="text" placeholder="enter here" id="input"/>
+    <button id="add">add</button>
+    <div id="data">
+        <radio></radio>
+    </div></div>
+</body>
+<script>
+let input=document.getElementById('input')
+let button=document.getElementById('add')
+let todolist=document.getElementById('data')
+let arrs=[]
+onload=()=>{
+    arrs=JSON.parse(localStorage.getItem('arrs')) || []
+    console.log(arrs);
+    arrs.forEach(arr=> display(arr))
+}
+//add button/ input
+button.addEventListener('click',()=>{
+    arrs.push(input.value)
+    //storing entire array into str using json.stringify
+    localStorage.setItem("arrs",JSON.stringify(arrs))
+    display(input.value)
+    input.value=''
+
+})
+//display data what u add into the list and adding the data into the array
+function display(arr){
+    let para=document.createElement('p');
+    para.innerText=arr;
+    todolist.appendChild(para)
+    //removing value from the array
+    para.addEventListener('click',()=>{
+        todolist.removeChild(para)
+        remove(arr)
+    })
+}
+//
+function remove(arr){
+    let index=arrs.indexOf(arr)
+    if(index>-1){
+        arrs.splice(index, 1)
+        //removing from teh local storage
+        localStorage.setItem("arrs",JSON.stringify(arrs))
+    }
+}
+
+</script>
+</html>
